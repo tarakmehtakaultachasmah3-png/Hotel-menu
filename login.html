@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Hotel Menu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="display: flex; justify-content: center; align-items: center; height: 100vh; background: #282c3f;">
+
+    <div style="background: white; padding: 30px; border-radius: 10px; width: 320px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+        <h2 style="color: #fc8019; margin-bottom: 20px; text-align: center;">Admin Login</h2>
+        <form id="loginForm">
+            <input type="text" id="adminUser" placeholder="Username (admin)" required style="width: 100%; padding: 10px; margin-bottom: 12px; border: 1px solid #ddd; border-radius: 6px;">
+            <input type="password" id="adminPass" placeholder="Password (1234)" required style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 6px;">
+            <button type="submit" class="btn-primary full-width">Login</button>
+        </form>
+        <div style="text-align: center; margin-top: 15px;">
+            <a href="index.html" style="color: #686b78; font-size: 13px; text-decoration: none;">&larr; Back to Menu</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const user = document.getElementById('adminUser').value;
+            const pass = document.getElementById('adminPass').value;
+
+            if (user === "admin" && pass === "1234") {
+                localStorage.setItem("isAdminLoggedIn", "true");
+                window.location.href = "dashboard.html";
+            } else {
+                alert("Galat Username ya Password hai!");
+            }
+        });
+    </script>
+</body>
+</html>

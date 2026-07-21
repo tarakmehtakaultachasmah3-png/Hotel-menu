@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Menu - Table Ordering</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-utensils"></i> Hotel<span>Menu</span>
+        </div>
+        <div class="search-bar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Search dishes...">
+        </div>
+        <div class="nav-actions">
+            <a href="login.html" class="admin-link-btn" title="Admin Login"><i class="fa-solid fa-user-shield"></i> Admin</a>
+            <button id="cartBtn" class="btn-primary"><i class="fa-solid fa-cart-shopping"></i> Cart <span id="cartCount">0</span></button>
+        </div>
+    </header>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <h2>Categories</h2>
+        <div class="category-slider" id="categorySlider">
+            <div class="cat-card active" data-category="all">All</div>
+            <div class="cat-card" data-category="Pizza">Pizza</div>
+            <div class="cat-card" data-category="Burger">Burger</div>
+            <div class="cat-card" data-category="Biryani">Biryani</div>
+            <div class="cat-card" data-category="Chinese">Chinese</div>
+        </div>
+    </section>
+
+    <!-- Food Menu Grid -->
+    <main class="menu-container">
+        <h2>Our Delicious Menu</h2>
+        <div class="food-grid" id="foodGrid">
+            <!-- Dynamic Cards -->
+        </div>
+    </main>
+
+    <!-- Customization Modal (Typing Option) -->
+    <div id="customModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 id="modalFoodName">Customize Item</h3>
+            <p style="margin: 10px 0 5px; font-size: 13px; color: #686b78;">Enter your instructions (e.g. Extra spicy, less oil):</p>
+            <input type="text" id="customInputText" placeholder="Type here..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 15px; font-size: 14px;">
+            <button id="confirmCustomBtn" class="btn-primary full-width">Add to Cart</button>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>Table Cart</h3>
+            <span id="closeCart">&times;</span>
+        </div>
+        <div class="cart-items" id="cartItemsContainer"></div>
+        <div class="bill-details" id="billDetails">
+            <div class="bill-row"><span>Item Total</span><span id="itemTotal">₹0</span></div>
+            <div class="bill-row"><span>GST (5%)</span><span id="gstAmount">₹0</span></div>
+            <div class="bill-row"><span>Service Tax (2.5%)</span><span id="serviceTaxAmount">₹0</span></div>
+            <hr>
+            <div class="bill-row total"><span>Grand Total</span><span id="grandTotal">₹0</span></div>
+        </div>
+        <div class="checkout-section">
+            <input type="text" id="custName" placeholder="Your Name" required>
+            <input type="tel" id="custPhone" placeholder="Mobile Number" required>
+            <select id="tableNumber" class="table-select" required>
+                <option value="">Select Table Number</option>
+                <option value="Table 1">Table 1</option>
+                <option value="Table 2">Table 2</option>
+                <option value="Table 3">Table 3</option>
+                <option value="Table 4">Table 4</option>
+                <option value="VIP Table">VIP Table</option>
+            </select>
+            <button id="checkoutBtn" class="btn-primary full-width">Place Table Order</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

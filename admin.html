@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Manage Menu</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-body">
+
+    <aside class="admin-sidebar">
+        <h2>Admin Panel</h2>
+        <ul>
+            <li><a href="dashboard.html"><i class="fa-solid fa-chart-pie"></i> Live Orders & Analysis</a></li>
+            <li class="active"><a href="admin.html"><i class="fa-solid fa-burger"></i> Manage Menu & Images</a></li>
+            <li><a href="#" id="logoutBtn" style="color: #ff6b6b;"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+        </ul>
+    </aside>
+
+    <main class="admin-main">
+        <header class="admin-header">
+            <h2>Add Food Item with Gallery Image</h2>
+        </header>
+
+        <section class="food-management-section">
+            <form id="addFoodForm" class="food-form-mobile">
+                <input type="text" id="foodNameInput" placeholder="Food Name" required>
+                <input type="text" id="foodCategoryInput" placeholder="Category (Pizza/Burger)" required>
+                <input type="number" id="foodPriceInput" placeholder="Price (₹)" required>
+                
+                <label style="font-size: 13px; color: #686b78;">Select Food Image from Gallery:</label>
+                <input type="file" id="foodImageInput" accept="image/*" required>
+                
+                <button type="submit" class="btn-primary">Add Food Item</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>

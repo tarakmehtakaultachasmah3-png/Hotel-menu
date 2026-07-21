@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Live Orders</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-body">
+
+    <aside class="admin-sidebar">
+        <h2>Admin Panel</h2>
+        <ul>
+            <li class="active"><a href="dashboard.html"><i class="fa-solid fa-chart-pie"></i> Live Orders & Analysis</a></li>
+            <li><a href="admin.html"><i class="fa-solid fa-burger"></i> Manage Menu & Images</a></li>
+            <li><a href="#" id="logoutBtn" style="color: #ff6b6b;"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+        </ul>
+    </aside>
+
+    <main class="admin-main">
+        <header class="admin-header">
+            <h2>Dashboard & Daily Analysis</h2>
+            <span id="currentDate"></span>
+        </header>
+
+        <!-- Analytics Cards -->
+        <div class="analytics-grid">
+            <div class="stat-card">
+                <i class="fa-solid fa-indian-rupee-sign"></i>
+                <div>
+                    <h3>Today's Revenue</h3>
+                    <p id="todayRevenue">₹0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fa-solid fa-receipt"></i>
+                <div>
+                    <h3>Total Orders</h3>
+                    <p id="todayOrdersCount">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fa-solid fa-users"></i>
+                <div>
+                    <h3>Active Tables/Customers</h3>
+                    <p id="activeCustomers">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Orders Table -->
+        <section class="live-orders-section" style="margin-top: 30px;">
+            <h3>Live Table Orders (Kitchen View)</h3>
+            <div style="overflow-x: auto;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Table No.</th>
+                            <th>Customer Info</th>
+                            <th>Items & Instructions</th>
+                            <th>Bill (+GST)</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="liveOrdersTable">
+                        <!-- Dynamic Live Orders -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>
